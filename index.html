@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A gentle little space to keep track of the things that make your day feel good."
+    />
+    <title>Daylight — your daily reset</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>daylight</span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> A little progress is still progress</span>
+      </header>
+
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow" id="today-date"></p>
+          <h1 id="welcome-title">Make today<br />feel a little <span>lighter.</span></h1>
+          <p class="welcome-description">
+            Small things, done with care, add up to a lovely day.
+          </p>
+        </div>
+        <div class="sun-art" aria-hidden="true">
+          <span class="sun-glow"></span>
+          <span class="sun"></span>
+          <span class="sun-horizon"></span>
+          <span class="sun-caption">your day, your pace</span>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Daily habits">
+        <div class="habits-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR LITTLE WINS</p>
+              <h2>Today’s rhythm</h2>
+            </div>
+            <span class="day-tag">TODAY <span aria-hidden="true">✦</span></span>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-copy">
+              <div>
+                <p class="progress-title">You’re showing up for yourself</p>
+                <p class="progress-subtitle" id="progress-message">Every little thing counts.</p>
+              </div>
+              <span class="progress-count" id="progress-count">0 / 4</span>
+            </div>
+            <div
+              class="progress-track"
+              id="progress-track"
+              role="progressbar"
+              aria-label="Daily habits completed"
+              aria-valuemin="0"
+              aria-valuemax="4"
+              aria-valuenow="0"
+            >
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+          </div>
+
+          <ul class="habit-list" id="habit-list" aria-label="Your habits"></ul>
+
+          <form class="add-habit-form" id="add-habit-form">
+            <label class="sr-only" for="habit-input">Add a habit</label>
+            <span class="add-icon" aria-hidden="true">+</span>
+            <input
+              id="habit-input"
+              name="habit"
+              type="text"
+              maxlength="48"
+              placeholder="Add a little something..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Add habit</button>
+          </form>
+        </div>
+
+        <aside class="note-card">
+          <span class="note-sparkle" aria-hidden="true">✳</span>
+          <p class="eyebrow">A GENTLE REMINDER</p>
+          <blockquote>
+            “You don’t have to do it all. Just the next small thing.”
+          </blockquote>
+          <span class="note-rule"></span>
+          <p class="note-footer">Take a breath. You’re right where you need to be.</p>
+          <div class="note-decoration" aria-hidden="true">✿</div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>Made for slower mornings & softer evenings.</span>
+        <span>ONE DAY AT A TIME <span aria-hidden="true">♡</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
