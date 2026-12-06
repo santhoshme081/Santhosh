@@ -1,7 +1,15 @@
-# Daylight
+# Bengaluru Table
 
-A small, responsive daily-habits page built with HTML, CSS, and vanilla JavaScript.
-Habits and completion state are saved in your browser and reset each day.
+A restaurant discovery and ordering demo built with HTML, CSS, and vanilla
+JavaScript. Choose a Bengaluru restaurant to view its illustrative sample
+menu, browse dish photos, and add items to a restaurant-specific cart. Carts
+are saved in your browser between visits.
+
+Restaurant names are used for discovery only. Menus, photos, and prices are
+sample data and are not verified or affiliated with the restaurants. Checkout
+confirms a sample order but does not send it to a restaurant or collect payment.
+A local, rule-based menu assistant can answer common questions using this
+sample data; it does not call a live AI model.
 
 ## Run with Docker
 
@@ -41,9 +49,8 @@ uses a self-hosted runner on this PC:
    self-hosted runner**, choose **Windows x64**, and follow GitHub's setup
    instructions.
 2. Keep the runner online and make sure Docker Desktop is running for the same
-   Windows account as the runner. The workflow locates Docker Desktop's CLI in
-   its standard installation directory if it is not already on the runner's
-   `PATH`.
+   Windows account as the runner. The workflow adds the Windows system tools
+   and Docker Desktop CLI to `PATH` when needed.
 3. Open or update a PR targeting `main` to run the build check. Merging it
    publishes the image and updates the Docker container automatically.
 

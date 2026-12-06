@@ -5,109 +5,244 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A gentle little space to keep track of the things that make your day feel good."
+      content="Explore Bengaluru restaurant favorites, browse sample menus, and build your next good meal."
     />
-    <title>Daylight — your daily reset</title>
+    <meta name="theme-color" content="#fffaf1" />
+    <title>Bengaluru Table — local favorites</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="page-shell">
+    <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Daylight home">
-          <span class="brand-mark" aria-hidden="true">✳</span>
-          <span>daylight</span>
+        <a class="brand" href="#" aria-label="Bengaluru Table home">
+          <span class="brand-mark" aria-hidden="true">B<span>&</span>T</span>
+          <span class="brand-name">BENGALURU TABLE<small>GOOD FOOD · LOCAL FAVORITES</small></span>
         </a>
-        <span class="topbar-note"><span class="live-dot"></span> A little progress is still progress</span>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link is-active" href="#restaurants">Restaurants</a>
+          <a class="nav-link" href="#menu">The menu</a>
+          <a class="nav-link" href="#our-story">Our story</a>
+        </nav>
+
+        <a class="header-cart" href="#your-order" aria-label="Go to your order">
+          <span class="header-cart-icon" aria-hidden="true">＋</span>
+          <span>Your order</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </a>
       </header>
 
-      <section class="welcome" aria-labelledby="welcome-title">
-        <div class="welcome-copy">
-          <p class="eyebrow" id="today-date"></p>
-          <h1 id="welcome-title">Make Tommrow<br />feel a little <span>lighter.</span></h1>
-          <p class="welcome-description">
-            Small things, done with care, add up to a lovely day.
-          </p>
-        </div>
-        <div class="sun-art" aria-hidden="true">
-          <span class="sun-glow"></span>
-          <span class="sun"></span>
-          <span class="sun-horizon"></span>
-          <span class="sun-caption">your day, your pace</span>
-        </div>
-      </section>
-
-      <section class="dashboard" aria-label="Daily habits">
-        <div class="habits-panel">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">YOUR LITTLE </p>
-              <h2>Today’s rhythmmmm</h2>
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="hero-kicker"><span aria-hidden="true"></span> BENGALURU, AT THE TABLE</p>
+            <h1 id="hero-title">A little ritual<br />worth <em>savoring.</em></h1>
+            <p class="hero-description">
+              Discover the city’s favorite kitchens, browse a sample of their signature dishes, and find your next good meal.
+            </p>
+            <a class="primary-button hero-button" href="#menu">
+              Explore the menu <span aria-hidden="true">↗</span>
+            </a>
+            <div class="hero-footnote">
+              <span class="hero-footnote-line" aria-hidden="true"></span>
+              <span>Local names · Sample menus · One good city</span>
             </div>
-            <span class="day-tag">TODAY <span aria-hidden="true">✦</span></span>
           </div>
+          <div class="hero-visual" aria-label="Freshly served colorful lunch bowl">
+            <div class="hero-sunburst" aria-hidden="true"><span>SEASONAL</span><b>✳</b><span>AND LOCAL</span></div>
+            <div class="hero-image-frame">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=85"
+                alt="Colorful fresh salad bowl with greens and vegetables"
+              />
+            </div>
+            <div class="hero-sticker" aria-hidden="true"><span>THE GOOD</span><strong>things<br />take time</strong><b>✳</b></div>
+            <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
+            <span class="hero-sparkle sparkle-two" aria-hidden="true">✦</span>
+          </div>
+          <div class="hero-blob hero-blob-one" aria-hidden="true"></div>
+          <div class="hero-blob hero-blob-two" aria-hidden="true"></div>
+        </section>
 
-          <div class="progress-card">
-            <div class="progress-copy">
+        <section class="bengaluru-favorites" id="restaurants" aria-labelledby="favorites-title">
+          <div class="favorites-heading">
+            <p class="section-kicker">A CITY THAT KNOWS GOOD FOOD</p>
+            <h2 id="favorites-title">Pick a place.<br /><em>Find your dish.</em></h2>
+          </div>
+          <div class="favorites-list">
+            <button class="favorite-place" type="button" data-restaurant="mtr" aria-pressed="false">
+              <span class="favorite-number">01</span>
+              <div><h3>MTR</h3><p>South Indian · Lalbagh Road</p></div>
+              <span class="favorite-mark" aria-hidden="true"></span>
+            </button>
+            <button class="favorite-place" type="button" data-restaurant="vidyarthi-bhavan" aria-pressed="false">
+              <span class="favorite-number">02</span>
+              <div><h3>Vidyarthi Bhavan</h3><p>Dosa · Basavanagudi</p></div>
+              <span class="favorite-mark" aria-hidden="true"></span>
+            </button>
+            <button class="favorite-place" type="button" data-restaurant="ctr" aria-pressed="false">
+              <span class="favorite-number">03</span>
+              <div><h3>CTR — Shri Sagar</h3><p>South Indian · Malleshwaram</p></div>
+              <span class="favorite-mark" aria-hidden="true"></span>
+            </button>
+            <button class="favorite-place" type="button" data-restaurant="nagarjuna" aria-pressed="false">
+              <span class="favorite-number">04</span>
+              <div><h3>Nagarjuna</h3><p>Andhra cuisine · Residency Road</p></div>
+              <span class="favorite-mark" aria-hidden="true"></span>
+            </button>
+            <button class="favorite-place" type="button" data-restaurant="meghana" aria-pressed="false">
+              <span class="favorite-number">05</span>
+              <div><h3>Meghana Foods</h3><p>Andhra cuisine · Indiranagar</p></div>
+              <span class="favorite-mark" aria-hidden="true"></span>
+            </button>
+            <button class="favorite-place" type="button" data-restaurant="truffles" aria-pressed="false">
+              <span class="favorite-number">06</span>
+              <div><h3>Truffles</h3><p>Burgers · St. Marks Road</p></div>
+              <span class="favorite-mark" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="favorites-note">Illustrative menus for this demo only. Dish availability, prices and restaurant affiliation are not verified.</p>
+        </section>
+
+        <section class="menu-layout" id="menu" aria-labelledby="menu-title">
+          <div class="menu-main">
+            <div class="menu-heading">
               <div>
-                <p class="progress-title">You’re showing up for yourself</p>
-                <p class="progress-subtitle" id="progress-message">Every little thing counts.</p>
+                <p class="section-kicker" id="menu-eyebrow">THE MENU</p>
+                <h2 id="menu-title"><span id="selected-restaurant-name">MTR</span> <em>menu.</em></h2>
+                <p class="menu-subtitle" id="menu-subtitle">Select a restaurant to explore its sample menu.</p>
               </div>
-              <span class="progress-count" id="progress-count">0 / 4</span>
+              <label class="search-box">
+                <span class="sr-only">Search menu</span>
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="menu-search" type="search" placeholder="Search the menu" autocomplete="off" />
+              </label>
             </div>
-            <div
-              class="progress-track"
-              id="progress-track"
-              role="progressbar"
-              aria-label="Daily habits completed"
-              aria-valuemin="0"
-              aria-valuemax="4"
-              aria-valuenow="0"
-            >
-              <span class="progress-fill" id="progress-fill"></span>
-            </div>
+
+            <div class="category-row" id="category-filters" aria-label="Filter menu by category"></div>
+
+            <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
           </div>
 
-          <ul class="habit-list" id="habit-list" aria-label="Your habits"></ul>
+          <aside class="order-card" id="your-order" aria-labelledby="order-title">
+            <div class="order-heading">
+              <div>
+                <p class="section-kicker">AT YOUR TABLE</p>
+                <h2 id="order-title">Your order <span aria-hidden="true">·</span> <small id="order-restaurant-name">MTR</small></h2>
+              </div>
+              <span class="order-count" id="order-item-count">0 items</span>
+            </div>
 
-          <form class="add-habit-form" id="add-habit-form">
-            <label class="sr-only" for="habit-input">Add a habit</label>
-            <span class="add-icon" aria-hidden="true">+</span>
-            <input
-              id="habit-input"
-              name="habit"
-              type="text"
-              maxlength="48"
-              placeholder="Add a little something..."
-              autocomplete="off"
-              required
-            />
-            <button type="submit">Add habit</button>
-          </form>
+            <div class="empty-cart" id="empty-cart">
+              <div class="empty-cart-art" aria-hidden="true"><span></span></div>
+              <h3>Your table is waiting</h3>
+              <p>Choose a dish from the menu and it will appear here.</p>
+              <a href="#menu">Browse the menu <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <ul class="cart-items" id="cart-items" aria-label="Items in your order" hidden></ul>
+
+            <div class="cart-summary" id="cart-summary" hidden>
+              <p class="delivery-hint" id="delivery-hint"></p>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">₹0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Delivery</span>
+                <strong id="cart-delivery">₹0</strong>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Total</span>
+                <strong id="cart-total">₹0</strong>
+              </div>
+              <button class="checkout-button" id="checkout-button" type="button">
+                Place order <span id="checkout-total">₹0</span>
+              </button>
+              <p class="checkout-note">Demo only · not sent to the restaurant</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="story-banner" id="our-story" aria-labelledby="story-title">
+          <div class="story-icon" aria-hidden="true">M</div>
+          <div>
+            <p class="section-kicker">A NOTE FROM OUR CITY</p>
+            <h2 id="story-title">Good food. <em>Good company.</em></h2>
+            <p>Bengaluru’s food culture is built on local favorites, long-standing kitchens, and dishes worth coming back for.</p>
+          </div>
+          <span class="story-doodle" aria-hidden="true">yum!</span>
+        </section>
+      </main>
+
+      <footer class="footer" id="contact">
+        <a class="brand footer-brand" href="#" aria-label="Bengaluru Table home">
+          <span class="brand-mark" aria-hidden="true">B<span>&</span>T</span>
+          <span class="brand-name">BENGALURU TABLE<small>GOOD FOOD · LOCAL FAVORITES</small></span>
+        </a>
+        <p>Made for curious appetites.</p>
+        <a class="footer-contact" href="#restaurants">Explore restaurants ↗</a>
+      </footer>
+    </div>
+
+    <div class="chat-widget">
+      <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+        <header class="chat-header">
+          <span class="chat-avatar" aria-hidden="true">BT</span>
+          <div class="chat-header-copy">
+            <p>LOCAL MENU ASSISTANT</p>
+            <h2 id="chat-title">How can I help?</h2>
+          </div>
+          <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button>
+        </header>
+
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="chat-message assistant-message">
+            Hello! Ask me about Bengaluru restaurants, sample dishes, prices, or your current cart.
+          </div>
         </div>
 
-        <aside class="note-card">
-          <span class="note-sparkle" aria-hidden="true">✳</span>
-          <p class="eyebrow">A GENTLE REMINDER</p>
-          <blockquote>
-            “You don’t have to do it all. Just the next small thing.”
-          </blockquote>
-          <span class="note-rule"></span>
-          <p class="note-footer">Take a breath. You’re right where you need to be.</p>
-          <div class="note-decoration" aria-hidden="true">✿</div>
-        </aside>
+        <div class="chat-suggestions" aria-label="Suggested questions">
+          <button type="button" data-chat-prompt="Which restaurants are here?">Restaurants</button>
+          <button type="button" data-chat-prompt="What's in my cart?">My cart</button>
+          <button type="button" data-chat-prompt="How does delivery work?">Delivery</button>
+        </div>
+
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Ask about restaurants, menus, or your cart</label>
+          <input
+            id="chat-input"
+            name="question"
+            type="text"
+            maxlength="240"
+            placeholder="Type your question..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" aria-label="Send question">↑</button>
+        </form>
+        <p class="chat-disclaimer">Local assistant · sample menu information only</p>
       </section>
 
-      <footer class="footer">
-        <span>Made for slower mornings & softer evenings.</span>
-        <span>ONE DAY AT A TIME <span aria-hidden="true">♡</span></span>
-      </footer>
-    </main>
+      <button
+        class="chat-launcher"
+        id="chat-launcher"
+        type="button"
+        aria-controls="chat-panel"
+        aria-expanded="false"
+      >
+        <span class="chat-launcher-icon" aria-hidden="true">✦</span>
+        <span>Ask the menu assistant</span>
+      </button>
+    </div>
+
+    <div class="toast" id="order-toast" role="status" aria-live="polite"></div>
   </body>
 </html>
