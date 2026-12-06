@@ -82,6 +82,26 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Add Docker CLI to PATH
+        shell: pwsh
+        run: |
+          if (Get-Command docker -ErrorAction SilentlyContinue) {
+            return
+          }
+
+          $dockerPaths = @(
+            (Join-Path $env:ProgramFiles "Docker\Docker\resources\bin")
+            (Join-Path $env:LOCALAPPDATA "Programs\DockerDesktop\resources\bin")
+          )
+          $dockerPath = $dockerPaths | Where-Object {
+            Test-Path (Join-Path $_ "docker.exe")
+          } | Select-Object -First 1
+          if (-not $dockerPath) {
+            throw "Docker CLI was not found. Install Docker Desktop on the self-hosted runner and make sure it is available to the runner account."
+          }
+
+          Add-Content -Path $env:GITHUB_PATH -Value $dockerPath
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:

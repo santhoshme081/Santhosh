@@ -41,7 +41,9 @@ uses a self-hosted runner on this PC:
    self-hosted runner**, choose **Windows x64**, and follow GitHub's setup
    instructions.
 2. Keep the runner online and make sure Docker Desktop is running for the same
-   Windows account as the runner.
+   Windows account as the runner. The workflow locates Docker Desktop's CLI in
+   its standard installation directory if it is not already on the runner's
+   `PATH`.
 3. Open or update a PR targeting `main` to run the build check. Merging it
    publishes the image and updates the Docker container automatically.
 
