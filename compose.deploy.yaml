@@ -1,0 +1,6 @@
+services:
+  daylight:
+    image: ghcr.io/santhoshme081/santhosh:${IMAGE_TAG:-latest}
+    ports:
+      - "6969:80"
+    restart: unless-stopped

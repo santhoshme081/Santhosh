@@ -2,5 +2,5 @@ services:
   daylight:
     build: .
     ports:
-      - "8080:80"
+      - "6969:80"
     restart: unless-stopped
