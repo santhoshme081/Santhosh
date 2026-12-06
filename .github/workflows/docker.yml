@@ -79,6 +79,21 @@ jobs:
     env:
       IMAGE_TAG: sha-${{ github.sha }}
     steps:
+      - name: Restore Windows system tools to PATH
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const systemRoot = process.env.SystemRoot || process.env.WINDIR || 'C:\\Windows';
+            const system32 = path.join(systemRoot, 'System32');
+            const powershellPath = path.join(system32, 'WindowsPowerShell', 'v1.0');
+            if (!fs.existsSync(path.join(powershellPath, 'powershell.exe'))) {
+              throw new Error(`Windows PowerShell was not found at ${powershellPath}.`);
+            }
+            core.addPath(system32);
+            core.addPath(powershellPath);
+
       - name: Check out source
         uses: actions/checkout@v4
 
