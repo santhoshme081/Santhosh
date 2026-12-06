@@ -83,7 +83,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Add Docker CLI to PATH
-        shell: pwsh
+        shell: powershell
         run: |
           if (Get-Command docker -ErrorAction SilentlyContinue) {
             return
